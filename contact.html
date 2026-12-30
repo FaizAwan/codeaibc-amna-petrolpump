@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact us — PPMS</title><link rel="stylesheet" href="css/base.css" /><link rel="stylesheet" href="css/site.css" /></head>
+<body>
+<header class="site-header"><div class="bar">
+  <a class="brand" href="index.html"><span class="drop" aria-hidden="true"></span> PPMS</a>
+  <button class="btn btn-sm btn-ghost nav-toggle" aria-label="Menu" onclick="document.querySelector('.site-nav').classList.toggle('open')">☰</button>
+  <nav class="site-nav">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="features.html">Features</a><a href="services.html">Services</a>
+    <a href="contact.html" aria-current="page">Contact</a><a href="pricing.html">Pricing</a><a href="login.html">Log in</a>
+  </nav>
+</div></header>
+<section class="section" style="max-width:640px">
+  <h1>Contact us</h1>
+  <p style="margin:12px 0 20px">Send a message and it will appear in the app under "Contact messages".</p>
+  <form id="cForm" class="card">
+    <div class="field"><label for="n">Name *</label><input id="n" required /></div>
+    <div class="field"><label for="e">Email *</label><input id="e" type="email" required /></div>
+    <div class="field"><label for="m">Message *</label><textarea id="m" required></textarea></div>
+    <button class="btn btn-primary" type="submit">Send message</button>
+    <p id="cOk" class="badge ok" style="margin-top:12px" hidden>Message saved. Thank you.</p>
+  </form>
+</section>
+<script src="js/data.js"></script>
+<script src="js/modules1.js"></script>
+<script src="js/modules2.js"></script>
+<script src="js/seedboot.js"></script>
+<script src="js/ui.js"></script>
+<script>
+document.getElementById("cForm").addEventListener("submit", e => {
+  e.preventDefault();
+  DB.create("contact_messages", {
+    name: document.getElementById("n").value.trim(),
+    email: document.getElementById("e").value.trim(),
+    message: document.getElementById("m").value.trim(),
+    received_at: new Date().toISOString().slice(0, 16),
+    status: "new"
+  });
+  document.getElementById("cOk").hidden = false;
+  e.target.reset();
+});
+</script>
+<footer class="site-footer"><div class="inner">
+  <span>Petrol Pump Management System — demo</span><span>Data stays in your browser</span>
+</div></footer>
+</body>
+</html>

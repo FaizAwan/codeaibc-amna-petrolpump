@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login — PPMS</title>
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+<header class="site-header"><div class="bar">
+  <a class="brand" href="index.html"><span class="drop" aria-hidden="true"></span> PPMS</a>
+</div></header>
+<div class="auth-wrap">
+  <div class="card">
+    <h1 style="font-size:1.4rem;margin-bottom:8px">Log in</h1>
+    <p class="demo-note" style="margin-bottom:16px">Demo only. Any username and password opens the demo — no real passwords are stored.</p>
+    <form id="loginForm">
+      <div class="field"><label for="u">Username</label><input id="u" required autocomplete="off" /></div>
+      <div class="field"><label for="p">Password</label><input id="p" type="password" required autocomplete="off" /></div>
+      <div class="field"><label for="r">Sign in as role (switcher)</label>
+        <select id="r">
+          <option>owner</option><option>manager</option><option>cashier</option>
+          <option>nozzle operator</option><option>super admin</option>
+        </select></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Log in</button>
+    </form>
+    <p style="margin-top:12px">New here? <a href="signup.html">Sign up</a> · <a href="pricing.html">Pricing</a></p>
+  </div>
+</div>
+<script src="js/auth.js"></script>
+<script>
+document.getElementById("loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const u = document.getElementById("u").value.trim();
+  if (!u) return;
+  Session.set({ name: u, role: document.getElementById("r").value });
+  location.href = "app.html";
+});
+</script>
+</body>
+</html>

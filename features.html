@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Features — PPMS</title><link rel="stylesheet" href="css/base.css" /><link rel="stylesheet" href="css/site.css" /></head>
+<body>
+<header class="site-header"><div class="bar">
+  <a class="brand" href="index.html"><span class="drop" aria-hidden="true"></span> PPMS</a>
+  <button class="btn btn-sm btn-ghost nav-toggle" aria-label="Menu" onclick="document.querySelector('.site-nav').classList.toggle('open')">☰</button>
+  <nav class="site-nav">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="features.html" aria-current="page">Features</a><a href="services.html">Services</a>
+    <a href="contact.html">Contact</a><a href="pricing.html">Pricing</a><a href="login.html">Log in</a>
+  </nav>
+</div></header>
+<section class="section">
+  <h1>Features</h1>
+  <p style="margin:12px 0 24px">27 modules, grouped the way a pump actually works.</p>
+  <div class="grid-3" id="modGrid"></div>
+</section>
+<script src="js/modules1.js"></script>
+<script src="js/modules2.js"></script>
+<script>
+(function(){
+  const g = document.getElementById("modGrid");
+  GROUPS.forEach(gr => {
+    g.append(Object.assign(document.createElement("div"), { className: "card" },
+      Object.assign(document.createElement("h3"), { textContent: gr }),
+      Object.assign(document.createElement("p"), { textContent:
+        MODULES.filter(m => m.group === gr).map(m => m.name).join(", ") + "." })));
+  });
+})();
+</script>
+<footer class="site-footer"><div class="inner">
+  <span>Petrol Pump Management System — demo</span><span>Data stays in your browser</span>
+</div></footer>
+</body>
+</html>

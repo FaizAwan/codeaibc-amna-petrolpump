@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Make it dynamic — PPMS</title><link rel="stylesheet" href="css/base.css" /><link rel="stylesheet" href="css/site.css" /></head>
+<body>
+<header class="site-header"><div class="bar">
+  <a class="brand" href="index.html"><span class="drop" aria-hidden="true"></span> PPMS</a>
+</div></header>
+<section class="section" style="max-width:760px">
+  <h1>Do you want to make this DYNAMIC?</h1>
+  <p style="margin:12px 0 20px">Right now this system is a front-end demo. All data lives only in this browser, in localStorage. That means:</p>
+  <ul style="margin:0 0 20px 20px">
+    <li>One user at a time, on one device.</li>
+    <li>Clearing browser data deletes everything.</li>
+    <li>No real logins, no server, no backups.</li>
+  </ul>
+  <h2>The next step: Python and PostgreSQL</h2>
+  <p style="margin:12px 0">The upgrade turns this demo into a live, multi-user system:</p>
+  <ol style="margin:0 0 20px 20px">
+    <li>A Python (Flask) backend with a PostgreSQL database replaces localStorage.</li>
+    <li>Real logins with hashed passwords for owner, manager, cashier and nozzle operator.</li>
+    <li>Many users can work at the same time from any device.</li>
+    <li>Server-side validation, an audit log on the server, and daily database backups.</li>
+    <li>Hosted on a live server with your own address.</li>
+  </ol>
+  <h2>Upgrade steps</h2>
+  <ol style="margin:12px 0 20px 20px">
+    <li>Export your JSON backup from Settings — it becomes the migration data.</li>
+    <li>We build the Flask API using the same module list, so screens stay the same.</li>
+    <li>We create the PostgreSQL schema (users, tanks, shifts, readings, sales…).</li>
+    <li>Your JSON data is imported into the database.</li>
+    <li>Users get real accounts and roles, and the pump goes live.</li>
+  </ol>
+  <a class="btn btn-primary" href="contact.html">Request the upgrade</a>
+  <a class="btn" href="app.html" style="margin-left:8px">Back to the app</a>
+</section>
+<footer class="site-footer"><div class="inner">
+  <span>Petrol Pump Management System — demo</span><span>Data stays in your browser</span>
+</div></footer>
+</body>
+</html>
