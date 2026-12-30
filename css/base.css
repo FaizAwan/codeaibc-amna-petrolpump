@@ -52,3 +52,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .badge.err{background:var(--err-soft);color:var(--err)}
 .badge.mut{background:var(--surface-2);color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* PPMS polished redesign: normal readable typography, balanced scale */
+:root{--font-body:"Public Sans",Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--font-display:"Public Sans",Inter,"Segoe UI",system-ui,-apple-system,sans-serif;--ink:#0d2318;--ink-soft:#385144;--muted:#64776c;--bg:#f2f6f3;--surface-2:#e8f0ea;--brand:#0b5c35;--brand-ink:#063d22;--brand-soft:#d9ecdf;--accent:#c2610a;--accent-soft:#fdf0dd;--border:#d7e2da;--radius:14px;--radius-sm:9px;--shadow:0 1px 2px rgba(9,42,26,.05),0 12px 32px rgba(9,42,26,.09)}
+body{font-size:16.5px;line-height:1.62;letter-spacing:-.008em;-webkit-font-smoothing:antialiased}
+h1{font-size:clamp(1.95rem,3.4vw,2.6rem);font-weight:760;letter-spacing:-.028em;line-height:1.12}
+h2{font-size:clamp(1.45rem,2.4vw,1.9rem);font-weight:730;letter-spacing:-.022em;line-height:1.2}
+h3{font-size:1.08rem;font-weight:710;letter-spacing:-.012em;line-height:1.35}
+.btn{border-radius:999px;padding-inline:20px;font-weight:650;box-shadow:0 1px 2px rgba(9,42,26,.08);transition:transform .18s ease,background .18s ease,box-shadow .18s ease,border-color .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(9,42,26,.14)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:linear-gradient(135deg,#0e6d3f,#063d22);border-color:transparent;box-shadow:0 10px 22px rgba(6,61,34,.28)}
+.btn-primary:hover{background:linear-gradient(135deg,#12804a,#07452a)}
+.card{border-radius:16px}
+.field input,.field select,.field textarea{border-radius:10px;transition:border-color .18s ease,box-shadow .18s ease}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#0e6d3f;box-shadow:0 0 0 4px rgba(14,109,63,.14)}
+::selection{background:#f5a623;color:#221503}

@@ -52,3 +52,24 @@ td.wrap{white-space:normal;min-width:180px}
   .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media print{.topbar,.sidebar,.no-print,.toasts{display:none!important}.main{padding:0}}
+/* PPMS dashboard polish: same palette, normal readable scale */
+.topbar{background:linear-gradient(90deg,#052e1b,#0b5c35);box-shadow:0 8px 24px rgba(5,46,27,.28);border-bottom:3px solid #f5a623}
+.topbar .btn-dynamic{background:linear-gradient(135deg,#ffb02e,#e07b0f);border-color:transparent;color:#241503;font-weight:700}
+.sidebar{background:linear-gradient(180deg,#ffffff,#f2f7f3)}
+.sidebar .group h3{text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}
+.sidebar a{border-radius:10px;transition:background .16s ease,color .16s ease,transform .16s ease}
+.sidebar a:hover{transform:translateX(2px)}
+.sidebar a.active{background:linear-gradient(90deg,#d9ecdf,#eef6f0);box-shadow:inset 3px 0 0 #f5a623}
+.main{padding:clamp(18px,3vw,34px)}
+.page-head h1{font-size:1.55rem}
+.kpi{position:relative;overflow:hidden;border-radius:16px;border-color:rgba(11,92,53,.1);box-shadow:0 10px 26px rgba(9,42,26,.06);transition:transform .2s ease,box-shadow .2s ease}
+.kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,#f5a623,#0e6d3f)}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(9,42,26,.11)}
+.kpi .v{font-size:1.5rem;font-weight:780;letter-spacing:-.025em}
+.table-wrap{border-radius:16px;border-color:rgba(11,92,53,.1);box-shadow:0 12px 30px rgba(9,42,26,.06)}
+th{text-transform:uppercase;letter-spacing:.05em;font-size:.76rem;background:#e8f0ea}
+tbody tr{transition:background .14s ease}
+.banner{border-radius:14px;border-color:rgba(194,97,10,.35)}
+.modal{border-radius:18px}
+.toolbar input,.toolbar select{border-radius:10px}
+@media(prefers-reduced-motion:reduce){.kpi,.sidebar a{transition:none}}
